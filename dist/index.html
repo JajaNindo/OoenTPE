@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="OpenTPE, pilotage simple et local pour les petites entreprises.">
+<title>OpenTPE — Pilotage d'entreprise</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="#dashboard" aria-label="OpenTPE"><span class="brandmark">O<span></span></span><span>Open<span class="brand-accent">TPE</span><small data-t="brandSub">Pilotage d'entreprise</small></span></a>
+  <div class="workspace"><span class="workspace-icon">▦</span><div><strong id="workspace-name">Mon entreprise</strong><small id="workspace-mode">Mode démonstration</small></div></div>
+  <nav id="nav" aria-label="Navigation principale">
+    <button data-page="dashboard"><span class="nav-icon">▦</span><span data-t="dashboard">Tableau de bord</span></button>
+    <button data-page="sales"><span class="nav-icon">↗</span><span data-t="sales">Ventes</span></button>
+    <button data-page="pricing"><span class="nav-icon">€</span><span data-t="pricing">Rentabilité & prix</span></button>
+    <button data-page="stock"><span class="nav-icon">▤</span><span data-t="stock">Stocks</span><span class="nav-count" id="stock-count"></span></button>
+    <button data-page="crm"><span class="nav-icon">◎</span><span data-t="crm">Clients & prospects</span></button>
+    <button data-page="tasks"><span class="nav-icon">✓</span><span data-t="tasks">Actions à réaliser</span><span class="nav-count" id="tasks-count"></span></button>
+    <button data-page="settings"><span class="nav-icon">⚙</span><span data-t="settings">Paramètres</span></button>
+  </nav>
+  <div class="sidebar-foot"><span class="local-dot"></span><span data-t="local">Données sur cet appareil</span><small>OpenTPE · v0.1.0</small></div>
+</aside>
+<main>
+<header class="topbar"><div><span class="top-context" data-t="workspace">Espace de travail</span><h1 id="page-title"></h1></div><div class="header-actions"><button class="btn subtle" id="lang" aria-label="Changer de langue">EN</button><button class="btn primary" id="quick-add"><span>＋</span> <span data-t="newSale">Nouvelle vente</span></button></div></header>
+<div id="demo-banner" class="demo-banner"><span class="demo-symbol">i</span><div><strong data-t="demoTitle">Vous explorez les données d'exemple.</strong><span data-t="demoDescription"> Testez les fonctionnalités, puis démarrez avec vos propres données.</span></div><button id="empty-start" class="btn outline" data-t="startEmpty">Démarrer à zéro</button></div>
+<div id="content"></div>
+<footer><span>OpenTPE <span class="quiet">·</span> <span data-t="openSource">Projet open source · Licence MIT</span></span><span data-t="privacy">Sans compte. Sans serveur de données.</span></footer>
+</main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dialog"><form id="dialog-form" method="dialog"><header><h2 id="dialog-title"></h2><button class="btn icon" type="button" id="close-dialog" aria-label="Fermer">×</button></header><div id="dialog-fields"></div><div class="dialog-actions"><button type="button" class="btn outline" id="cancel-dialog" data-t="cancel">Annuler</button><button class="btn primary" type="submit" data-t="save">Enregistrer</button></div></form></dialog>
+<input id="import-file" type="file" accept=".json,application/json" hidden>
+<script src="app.js"></script>
+</body>
+</html>
